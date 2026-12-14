@@ -21,6 +21,10 @@ jobs:
         with:
           node-version: 20
 
+      - name: Use official registry on CI
+        shell: pwsh
+        run: Remove-Item .npmrc -ErrorAction SilentlyContinue
+
       - name: Install dependencies
         run: npm install
 
