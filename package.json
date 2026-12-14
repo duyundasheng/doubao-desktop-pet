@@ -31,7 +31,8 @@
       "target": [
         "portable",
         "nsis"
-      ]
+      ],
+      "icon": "assets/icon.png"
     },
     "portable": {
       "artifactName": "DoubaoPet-${version}-portable.exe"
