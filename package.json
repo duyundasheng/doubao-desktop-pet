@@ -1,0 +1,51 @@
+{
+  "name": "doubao-desktop-pet",
+  "version": "1.0.0",
+  "description": "一只可爱的桌面宠物小猫，从 GitHub Release 下载 exe 即可运行。可拖拽、会眨眼摇尾巴、能睡觉，预留豆包 AI 接入。",
+  "main": "main.js",
+  "author": "doubao-pet",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^31.3.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.doubao.desktoppet",
+    "productName": "豆包桌面宠物",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "style.css",
+      "index.html",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        "portable",
+        "nsis"
+      ]
+    },
+    "portable": {
+      "artifactName": "DoubaoPet-${version}-portable.exe"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "豆包桌面宠物",
+      "artifactName": "DoubaoPet-Setup-${version}.exe"
+    }
+  },
+  "allowScripts": {
+    "electron@31.7.7": true
+  }
+}
